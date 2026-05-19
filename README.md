@@ -51,3 +51,75 @@ AI-RESUME-ANALYZER/
 ├── test.py
 ├── requirements.txt
 └── README.md
+
+```
+
+---
+
+## API Endpoint
+
+### POST `/analyze`
+
+#### Input
+- Resume PDF
+- Job Description
+
+#### Output
+
+```json
+{
+  "skills_found": [
+    "python",
+    "flask",
+    "nlp"
+  ],
+  "match_score": 15.75
+}
+```
+
+---
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Run Application
+
+```bash
+python app.py
+```
+
+Server runs on:
+
+```bash
+http://127.0.0.1:5000
+```
+
+---
+
+## Project Demo
+
+### API Response
+
+![API Response](screenshots/postman-response.png)
+
+---
+
+## Future Improvements
+
+- Streamlit frontend UI
+- Resume ranking system
+- Missing skill recommendations
+- OpenAI-powered resume feedback
+- Multi-resume comparison
+- Deployment on Render/Heroku
+
+---
+
+## Author
+
+Hari Kiran Mannava
