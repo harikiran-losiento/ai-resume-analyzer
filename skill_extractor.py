@@ -1,8 +1,14 @@
-import spacy
+"""Keyword-based skill extraction.
 
-nlp = spacy.load("en_core_web_sm")
+This is deliberately simple and explainable: a curated skill list matched
+on word boundaries, so "java" does not match inside "javascript" and
+results come back in a stable order. It is not a trained NER model --
+see the README limitations section.
+"""
 
-skills_list = [
+import re
+
+SKILLS_LIST = [
     "python",
     "java",
     "c++",
@@ -16,17 +22,20 @@ skills_list = [
     "computer vision",
     "langchain",
     "openai",
-    "yolo"
+    "yolo",
 ]
 
+
 def extract_skills(text):
-
-    text = text.lower()
-
-    found_skills = []
-
-    for skill in skills_list:
-        if skill in text:
-            found_skills.append(skill)
-
-    return list(set(found_skills))
+    """Return the known skills mentioned in *text*, in SKILLS_LIST order."""
+    if not text:
+        return []
+    lowered = text.lower()
+    found = []
+    for skill in SKILLS_LIST:
+        # (?<![a-z0-9]) / (?![a-z0-9]) act as word boundaries that also
+        # work for skills ending in symbols, e.g. "c++".
+        pattern = r"(?<![a-z0-9])" + re.escape(skill) + r"(?![a-z0-9])"
+        if re.search(pattern, lowered):
+            found.append(skill)
+    return found
