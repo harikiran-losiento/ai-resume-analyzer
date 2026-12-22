@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from resume_parser import extract_text_from_pdf
 from similarity import calculate_similarity
-from skill_extractor import extract_skills
+from skill_extractor import compare_skills, extract_skills
 
 HAS_SKLEARN = importlib.util.find_spec("sklearn") is not None
 
@@ -32,6 +32,33 @@ class TestExtractSkills(unittest.TestCase):
         self.assertEqual(extract_skills("C++ developer"), ["c++"])
         self.assertEqual(extract_skills(""), [])
         self.assertEqual(extract_skills(None), [])
+
+
+class TestCompareSkills(unittest.TestCase):
+    def test_reports_missing_job_skills(self):
+        result = compare_skills(
+            "Python and Flask developer with NLP projects.",
+            "Looking for a Python developer with Flask, NLP and "
+            "Machine Learning experience.",
+        )
+        self.assertEqual(result["skills_found"], ["python", "flask", "nlp"])
+        self.assertEqual(
+            result["job_skills"],
+            ["python", "machine learning", "flask", "nlp"],
+        )
+        self.assertEqual(result["missing_skills"], ["machine learning"])
+
+    def test_nothing_missing_when_resume_covers_job(self):
+        result = compare_skills(
+            "Python, SQL and React.", "Python developer who knows SQL."
+        )
+        self.assertEqual(result["missing_skills"], [])
+
+    def test_empty_inputs(self):
+        self.assertEqual(
+            compare_skills("", ""),
+            {"skills_found": [], "job_skills": [], "missing_skills": []},
+        )
 
 
 class TestSimilarity(unittest.TestCase):

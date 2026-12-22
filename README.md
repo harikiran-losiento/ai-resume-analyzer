@@ -7,6 +7,7 @@ I built this to understand how resume–job matching actually works under the ho
 ## ✨ Features
 - 📥 Resume PDF text extraction (`pypdf`)
 - 🔍 Skill extraction from a curated list, matched on word boundaries (so "java" doesn't match inside "javascript")
+- 🎯 Missing-skill report: job skills asked for but not found in the resume
 - 📊 TF-IDF vectorization + cosine similarity match score (0–100)
 - 🌐 Flask REST API with input validation and clear error responses
 - ✅ Unit tests for the core logic
@@ -34,6 +35,8 @@ Response:
 ```json
 {
   "skills_found": ["python", "flask", "nlp"],
+  "job_skills": ["python", "machine learning", "flask", "nlp"],
+  "missing_skills": ["machine learning"],
   "match_score": 15.75
 }
 ```
@@ -64,7 +67,6 @@ python -m unittest discover -s tests -v
 - Scanned/image-only PDFs have no extractable text and need OCR first (the API returns a clear 422 error for those).
 
 ## 🔭 Future improvements
-- Missing-skill recommendations (job skills not found in the resume)
 - Multi-resume ranking against one job description
 - Embedding-based semantic matching to compare against the TF-IDF baseline
 - Streamlit frontend + deployment

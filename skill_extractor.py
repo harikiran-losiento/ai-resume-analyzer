@@ -39,3 +39,23 @@ def extract_skills(text):
         if re.search(pattern, lowered):
             found.append(skill)
     return found
+
+
+def compare_skills(resume_text, job_description):
+    """Compare known skills in a resume against a job description.
+
+    Returns a dict with ``skills_found`` (in the resume), ``job_skills``
+    (asked for in the job description) and ``missing_skills`` (asked for
+    but not found in the resume). All lists keep SKILLS_LIST order, so
+    the API response is stable and easy to explain. This only covers
+    skills on the curated list -- a missing skill may simply be phrased
+    differently in the resume.
+    """
+    resume_skills = extract_skills(resume_text)
+    job_skills = extract_skills(job_description)
+    missing = [skill for skill in job_skills if skill not in resume_skills]
+    return {
+        "skills_found": resume_skills,
+        "job_skills": job_skills,
+        "missing_skills": missing,
+    }

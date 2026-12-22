@@ -8,7 +8,7 @@ from werkzeug.utils import secure_filename
 
 from resume_parser import extract_text_from_pdf
 from similarity import calculate_similarity
-from skill_extractor import extract_skills
+from skill_extractor import compare_skills
 
 app = Flask(__name__)
 
@@ -44,9 +44,10 @@ def analyze_resume():
         if tmp_path and os.path.exists(tmp_path):
             os.remove(tmp_path)
 
+    comparison = compare_skills(resume_text, job_description)
     return jsonify(
         {
-            "skills_found": extract_skills(resume_text),
+            **comparison,
             "match_score": calculate_similarity(resume_text, job_description),
         }
     )
