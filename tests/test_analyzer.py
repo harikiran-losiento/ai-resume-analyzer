@@ -25,8 +25,53 @@ class TestExtractSkills(unittest.TestCase):
         )
 
     def test_word_boundaries_avoid_false_positives(self):
-        # "java" inside "javascript" and "sql" inside "mysql" must not match.
-        self.assertEqual(extract_skills("JavaScript and MySQL only"), [])
+        # "javascript" must not also count as "java", and "mysql" must
+        # not also count as "sql"; "git" inside "github" must not match.
+        self.assertEqual(
+            extract_skills("JavaScript and MySQL only"),
+            ["javascript", "mysql"],
+        )
+        self.assertEqual(extract_skills("See my GitHub profile"), [])
+
+    def test_ml_and_web_stack_coverage(self):
+        text = (
+            "TensorFlow, PyTorch, Docker, Git, pandas, NumPy, "
+            "scikit-learn, TypeScript, Node.js, PostgreSQL, AWS, "
+            "Streamlit, OpenCV, Keras and REST API experience."
+        )
+        self.assertEqual(
+            extract_skills(text),
+            [
+                "tensorflow",
+                "keras",
+                "pytorch",
+                "scikit-learn",
+                "pandas",
+                "numpy",
+                "opencv",
+                "streamlit",
+                "typescript",
+                "node.js",
+                "rest api",
+                "postgresql",
+                "docker",
+                "git",
+                "aws",
+            ],
+        )
+
+    def test_aliases_report_canonical_name_once(self):
+        # A resume saying "sklearn / postgres / NodeJS" must match a job
+        # asking for "scikit-learn / PostgreSQL / Node.js".
+        self.assertEqual(
+            extract_skills("sklearn, postgres, NodeJS, natural language processing"),
+            ["nlp", "scikit-learn", "node.js", "postgresql"],
+        )
+        result = compare_skills(
+            "Built models with sklearn and postgres.",
+            "Needs scikit-learn, PostgreSQL and Docker.",
+        )
+        self.assertEqual(result["missing_skills"], ["docker"])
 
     def test_cpp_and_empty_input(self):
         self.assertEqual(extract_skills("C++ developer"), ["c++"])

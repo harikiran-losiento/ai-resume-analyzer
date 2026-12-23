@@ -6,7 +6,7 @@ I built this to understand how resume–job matching actually works under the ho
 
 ## ✨ Features
 - 📥 Resume PDF text extraction (`pypdf`)
-- 🔍 Skill extraction from a curated list, matched on word boundaries (so "java" doesn't match inside "javascript")
+- 🔍 Skill extraction from a curated list (35 skills: AIML libraries, web/backend, databases, tools/cloud), matched on word boundaries (so "java" doesn't match inside "javascript", and "git" doesn't match inside "github"). Common aliases count too — "sklearn" → scikit-learn, "postgres" → PostgreSQL, "NodeJS" → Node.js — so different spellings in a resume and a job description still match
 - 🎯 Missing-skill report: job skills asked for but not found in the resume
 - 📊 TF-IDF vectorization + cosine similarity match score (0–100)
 - 🌐 Flask REST API with input validation and clear error responses
